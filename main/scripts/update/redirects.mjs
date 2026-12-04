@@ -11,8 +11,12 @@ const { siteDir } = initScript();
 // [from, to?]
 const redirects = [
   ["works", "wares/"],
-  ["works/miniforts", "wares/miniforts/"],
-  ["works/miniforts.html", "wares/miniforts/"],
+  ["works/miniforts", "games/miniforts/"],
+  ["works/miniforts.html", "games/miniforts/"],
+  ["wares/miniforts", "games/miniforts/"],
+  ["wares/hypertangram", "games/hypertangram/"],
+  ["wares/planet-defense", "games/planet-defense/"],
+  ["wares/blitz-coding", "games/blitz-coding/"],
 ];
 
 const dryRun = argv.includes("--dry-run");
