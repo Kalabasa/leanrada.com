@@ -96,7 +96,7 @@ customElements.define(
 
       this.innerHTML = html`<nav>
         ${renderItem("/", "Home")} ${renderItem("/notes/", "Notes")}
-        ${renderItem("/about/", "About")}
+        ${renderItem("/games/", "Games")}
         <img
           class="${iconsrc === "/icons/yay_sheet.png"
             ? "site-header-icon-yay"
@@ -138,7 +138,7 @@ customElements.define(
 
     #getColor(href) {
       if (href.startsWith("/notes/")) return "#00a7c0";
-      if (href.startsWith("/about/")) return "#2972ff";
+      if (href.startsWith("/games/")) return "#2972ff";
       if (href.startsWith("/wares/")) return "#c335d9";
       if (href.startsWith("/art/")) return "#f10067";
       if (href.startsWith("/music/")) return "#c66b00";
@@ -281,8 +281,11 @@ customElements.define(
       this.innerHTML = html`<footer>
         <div>
           <p>
-            <a href="/">Home</a> · <a href="/notes/">Notes</a> ·
-            <a href="/about/">About</a> · <a href="/wares/">Software</a> ·
+            <a href="/">Home</a> ·
+            <a href="/notes/">Notes</a> ·
+            <a href="/about/">About</a> ·
+            <a href="/wares/">Software</a> ·
+            <a href="/games/">Games</a> ·
             <a href="/art/">Art</a> ·
             <a href="/music/">Music</a>
           </p>
