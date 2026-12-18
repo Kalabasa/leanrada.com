@@ -324,6 +324,18 @@ customElements.define(
           <h2>On the web</h2>
           <a
             class="no-text-decoration"
+            href="https://www.youtube.com/@Kalabasa_"
+            target="_blank"
+          >
+            <img
+              class="md-icon pixelated invert-on-hover"
+              alt="YouTube"
+              src="/icons/youtube.png"
+              loading="lazy"
+            />
+          </a>
+          <a
+            class="no-text-decoration"
             href="https://mastodon.social/@Kalabasa"
             target="_blank"
             rel="me"
