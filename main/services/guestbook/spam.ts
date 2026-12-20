@@ -47,6 +47,9 @@ function findSpamText(text: string): string | null {
   const gptDotCom = text.match(/gpt\w+\.com/i);
   if (gptDotCom) return gptDotCom.join(",");
 
+  const httpsUrl = text.match(/https:\/\//i);
+  if (httpsUrl) return httpsUrl[0];
+
   // Too many links!
   const urls = text.match(/https?:\/\//gi);
   if (urls && urls.length - 1 >= 2) return urls.join(",");
