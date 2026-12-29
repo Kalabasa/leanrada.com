@@ -50,6 +50,9 @@ function findSpamText(text: string): string | null {
   const httpsUrl = text.match(/https:\/\//i);
   if (httpsUrl) return httpsUrl[0];
 
+  const mdash = text.match(/—/);
+  if (mdash) return mdash[0];
+
   // Too many links!
   const urls = text.match(/https?:\/\//gi);
   if (urls && urls.length - 1 >= 2) return urls.join(",");
