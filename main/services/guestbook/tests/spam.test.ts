@@ -2,7 +2,11 @@ import { checkSpam } from "../spam";
 import { createTest } from "./base";
 const { assert, report } = createTest();
 
-const common = { timeSpentMs: "4000", text: "Hello" };
+const common = {
+  timeSpentMs: "4000",
+  actionHash: "44d5ed8f7c9a915f6e0d544fcfeb52cc1214d2a35b1948b4521e684735568ca3",
+  text: "Hello",
+};
 
 assert(
   "Having honeypot is spam",
@@ -41,6 +45,22 @@ assert(
     ...common,
     text: "Visit gpt4geeks.com and chatgptguide.com",
   } as any).isSpam
+);
+
+assert(
+  "Bad action hash is spam",
+  checkSpam({
+    ...common,
+    actionHash:
+      "b0b329ee92d0d6484670b7c1355d0fc0b8a00334078cc3b5decb7d7086e08e14",
+  } as any).isSpam
+);
+
+assert("Good action hash is not spam", !checkSpam(common as any).isSpam);
+
+assert(
+  "Missing action hash is spam",
+  checkSpam({ ...common, actionHash: undefined } as any).isSpam
 );
 
 report();

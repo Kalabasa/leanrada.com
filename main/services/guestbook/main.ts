@@ -23,6 +23,7 @@ export type SubmitRequest = {
   name?: string;
   website?: string;
   timeSpentMs?: string;
+  actionHash?: string;
   fontIndex?: string;
   bgStyleIndex?: string;
   bgRGB?: string;
