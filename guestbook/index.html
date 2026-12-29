@@ -491,6 +491,16 @@
       form.action = window.GUESTBOOK_API;
       const start = Date.now();
 
+      let mouseMoves = 0;
+      window.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "mouse") mouseMoves++;
+      });
+
+      let submitPointerType = "";
+      submitBtn.addEventListener("click", (event) => {
+        submitPointerType = event.pointerType;
+      });
+
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         submitBtn.disabled = true;
@@ -501,6 +511,18 @@
         timeField.name = "timeSpentMs";
         timeField.value = elapsed;
         form.appendChild(timeField);
+
+        const digest = await crypto.subtle.digest(
+          "SHA-256",
+          new TextEncoder().encode(submitPointerType + mouseMoves)
+        );
+        const actionHashField = document.createElement("input");
+        actionHashField.type = "hidden";
+        actionHashField.name = "actionHash";
+        actionHashField.value = Array.from(new Uint8Array(digest), (byte) =>
+          byte.toString(16).padStart(2, "0")
+        ).join("");
+        form.appendChild(actionHashField);
 
         const formData = new FormData(form);
         fetch(form.action, {
